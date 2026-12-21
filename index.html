@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clothing Store Simulator</title>
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  background:#e9e8ff;
+  text-align:center;
+}
+header {
+  background:#29244d;
+  color:white;
+  padding:15px;
+  font-size:22px;
+  font-weight:bold;
+}
+#money {
+  background:white;
+  padding:12px;
+  font-size:19px;
+  font-weight:bold;
+}
+.game {
+  background:white;
+  margin:15px;
+  padding:15px;
+  border-radius:20px;
+}
+.person {
+  font-size:100px;
+  margin:20px;
+}
+button {
+  border:0;
+  padding:13px;
+  margin:5px;
+  border-radius:12px;
+  background:#6554d9;
+  color:white;
+  font-size:16px;
+}
+button:active {
+  background:#33268d;
+}
+.items {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.item {
+  background:#f0efff;
+  color:#222;
+  width:90px;
+  padding:10px 3px;
+  border-radius:12px;
+}
+</style>
+</head>
+<body>
+
+<header>👕 CLOTHING STORE</header>
+
+<div id="money">💰 Акча: 1000 сом</div>
+
+<div class="game">
+<h3>🧍 Каарманыңды кийинт!</h3>
+<div class="person" id="person">🧍</div>
+<div id="outfit">Кийим тандай элексиң</div>
+</div>
+
+<h3>🛍️ Дүкөн</h3>
+<div class="items">
+<button class="item" onclick="buy('👕 Футболка',100,'👕')">
+👕 Футболка<br>100 сом
+</button>
+<button class="item" onclick="buy('👖 Шым',150,'👖')">
+👖 Шым<br>150 сом
+</button>
+<button class="item" onclick="buy('🧥 Куртка',300,'🧥')">
+🧥 Куртка<br>300 сом
+</button>
+<button class="item" onclick="buy('👟 Бут кийим',200,'👟')">
+👟 Бут кийим<br>200 сом
+</button>
+<button class="item" onclick="buy('🧢 Кепка',80,'🧢')">
+🧢 Кепка<br>80 сом
+</button>
+<button class="item" onclick="buy('👔 Көйнөк',250,'👔')">
+👔 Көйнөк<br>250 сом
+</button>
+</div>
+
+<h3>🎮 Башкаруу</h3>
+<button onclick="sell()">💵 Сатуу +100 сом</button>
+<button onclick="resetGame()">🔄 Кайра баштоо</button>
+
+<script>
+let money = 1000;
+let clothes = [];
+
+function update() {
+ document.getElementById("money").innerText =
+ "💰 Акча: " + money + " сом";
+ document.getElementById("person").innerText =
+ clothes.length ? clothes.map(x=>x.icon).join(" ") : "🧍";
+ document.getElementById("outfit").innerText =
+ clothes.length ? clothes.map(x=>x.name).join(", ") :
+ "Кийим тандай элексиң";
+}
+
+function buy(name, price, icon) {
+ if(money >= price) {
+  money -= price;
+  clothes.push({name,icon});
+  update();
+  alert("Сатып алдың!");
+ } else {
+  alert("Акча жетишсиз!");
+ }
+}
+
+function sell() {
+ money += 100;
+ update();
+ alert("100 сом таптың!");
+}
+
+function resetGame() {
+ money = 1000;
+ clothes = [];
+ update();
+}
+
+update();
+</script>
+</body>
+</html>
